@@ -196,7 +196,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   <p class="lede">채팅으로는 어렵고 <b>클로드 코드라서 되는 일</b>을, 가상 실습 키트로 하나씩 직접 해 봅니다. 마지막엔 오르카로 업무 세 가지를 동시에 돌리고, 클로드가 제미나이에게 일을 맡기고 검증하게 합니다.</p>
   <ul class="facts">
     <li><b>대상</b> 전문교과 선생님 (클로드 코드 처음)</li>
-    <li><b>준비물</b> 노트북 · Claude Pro 계정 · GitHub·구글 계정</li>
+    <li><b>준비물</b> 노트북 · Claude Pro 계정 · GitHub 계정(없으면 연수 전에 <a href="https://github.com/signup">github.com/signup</a>에서 가입) · 구글 계정</li>
     <li><b>강사</b> 윤혁</li>
     <li><b>이 안내서</b> <a href="https://yundaldal.github.io/claude-code-practice-kit/">yundaldal.github.io/claude-code-practice-kit</a></li>
   </ul>
@@ -205,7 +205,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
 <section class="block" id="make">
   <div class="block-head"><h2>오늘 만드는 것</h2></div>
   <div class="prose">
-    <p>모든 실습은 <b>가상 실습 키트</b> 한 폴더로 합니다. 키트는 강사의 공개 저장소(<a href="https://github.com/yundaldal/claude-code-practice-kit">github.com/yundaldal/claude-code-practice-kit</a>)에서 ①-6 단계에 받고, 인터넷이 안 되면 USB로 받습니다. 학교·사람·금액은 모두 가상입니다.</p>
+    <p>모든 실습은 <b>가상 실습 키트</b> 한 폴더로 합니다. 키트는 강사의 공개 저장소(<a href="https://github.com/yundaldal/claude-code-practice-kit">github.com/yundaldal/claude-code-practice-kit</a>)에서 <b>이 안내서 ①-6 단계</b>에 받습니다. 그보다 먼저 받지 마세요(①-2 Git 설치와 ①-5 이름·이메일 설정이 끝나야 키트를 바로 쓸 수 있습니다). 노션 페이지는 이 안내서와 설치 파일·키트 내려받기 링크를 모아 둔 곳이고, 진행 순서는 이 안내서를 따릅니다. 학교·사람·금액은 모두 가상입니다.</p>
   </div>
   <div class="table-wrap"><table>
     <thead><tr><th>실습</th><th>무엇을 만드나</th><th>재료 (키트 폴더)</th><th>완성되면</th></tr></thead>
@@ -372,8 +372,13 @@ Claude Code는 irm https://claude.ai/install.ps1 | iex 로 설치해.
       <p>나온 경로(예: <code>C:\Users\내이름\Documents\가상실습키트</code>)가 <b>오늘의 키트 폴더</b>입니다. 메모해 두세요. 뒤에서 「키트 폴더」라고 하면 이 경로입니다.</p>
       <div class="code"><div class="bar"><span>PowerShell ④</span><button class="copy" type="button">복사</button></div><pre>claude</pre></div>
       <p>처음이면 브라우저에서 <b>Claude Pro 계정</b>으로 로그인하고, 「이 폴더를 신뢰하나요?」에 <b>Yes</b>.</p>
-      <details class="trouble"><summary>git clone이 안 될 때 (USB 사용)</summary><div class="in">
-        <p><b>저장소 받기만 안 되고 인터넷은 되는 경우</b>: USB의 <code>가상실습키트</code> 폴더를 <code>문서</code>에 복사 → 그 폴더에서 우클릭 → 터미널에서 열기 → <code>Get-Location</code>으로 경로 확인 → <code>claude</code>. USB 키트에 Git 기록이 없다면 클로드에게 바로 이렇게 시킵니다(③의 커밋과 ④의 오르카에 필요).</p>
+      <details class="trouble"><summary>git clone이 안 될 때 (ZIP 또는 USB 사용)</summary><div class="in">
+        <p><b>저장소 받기만 안 되고 인터넷은 되는 경우</b>: 둘 중 하나로 키트를 받아 <code>문서</code>에 <code>가상실습키트</code> 폴더로 둡니다.</p>
+        <ul>
+          <li><b>ZIP</b>: <a href="https://github.com/yundaldal/claude-code-practice-kit/archive/refs/heads/main.zip">실습 키트 ZIP 다운로드</a>(노션 2번에도 같은 링크) → 압축 풀기 → <b>키트 파일(<code>지시문카드.md</code> 등)이 바로 들어 있는 폴더</b>의 이름을 <code>가상실습키트</code>로 바꿔 <code>문서</code>로 옮기기 (<code>…-main</code> 폴더가 한 겹 더 생길 수 있음)</li>
+          <li><b>USB</b>: USB의 <code>가상실습키트</code> 폴더를 <code>문서</code>에 복사</li>
+        </ul>
+        <p>그 폴더에서 우클릭 → 터미널에서 열기 → <code>Get-Location</code>으로 경로 확인 → <code>claude</code>. ZIP·USB 키트에는 Git 기록이 없으므로 클로드에게 바로 이렇게 시킵니다(③의 커밋과 ④의 오르카에 필요하고, ①-5에서 정한 이름·이메일이 이 첫 커밋의 작성자로 남습니다).</p>
         <div class="code"><div class="bar"><span>claude 입력 칸</span><button class="copy" type="button">복사</button></div><pre>이 폴더가 Git 저장소인지 확인하고, 아니면 Git 저장소로 만들어 지금 있는 파일로 첫 커밋을 남겨 줘.</pre></div>
         <p><b>인터넷 자체가 안 되는 경우</b>: 클로드 로그인·대화, 스킬 설치, GitHub 공유 모두 인터넷이 필요합니다. 연결을 복구하거나 인터넷이 되는 짝 노트북으로 옮겨서 진행합니다.</p>
       </div></details>
@@ -478,10 +483,10 @@ Claude Code는 irm https://claude.ai/install.ps1 | iex 로 설치해.
 <section class="block" id="b3" data-block="b3">
   <div class="block-head"><h2>③ 기본기 — 예산 집행 현황판 만들기 (T3)</h2></div>
   <p class="block-intro">설문에서 가장 알고 싶어 한 「예산 집행 공유」를 해 봅니다. 예산 현황판은 원래 <b>여러 사람이 하나의 예산표를 함께 쓰고, 각자 쓴 돈을 입력하면 남은 예산이 바로 보이는</b> 도구입니다. 그래서 두 단계로 갑니다. <b>(1) 기본기:</b> 키트의 엑셀로 내 컴퓨터에서 현황판을 만들며 클로드 코드 사용법을 익히고, <b>(2) 함께 쓰기:</b> 강사가 만들어 둔 <b>공동 구글 시트</b>에 현황판을 연결해 모두가 구글 폼으로 지출을 입력하고 남은 금액이 바뀌는 것을 함께 봅니다. 품의서는 클로드가 읽어서 입력값을 채운 폼을 띄워 주고, 사람은 확인 후 제출만 합니다.</p>
-  <div class="note prose"><b>어느 폴더에서 하나요?</b> ①-6에서 <code>git clone</code>으로 받은 <b>키트 폴더</b>(<code>Get-Location</code>으로 확인한 경로)에서 그대로 합니다. 압축을 풀 필요가 없고, 이미 그 폴더에서 <code>claude</code>가 켜져 있습니다. 클로드 코드는 <b>켜진 폴더 안의 파일만</b> 다루기 때문에 폴더가 곧 작업 범위입니다.
+  <div class="note prose"><b>어느 폴더에서 하나요?</b> ①-6에서 준비한 <b>키트 폴더</b>(<code>Get-Location</code>으로 확인한 경로)에서 그대로 합니다. 어느 방법으로 받았든 이미 그 폴더에서 <code>claude</code>가 켜져 있습니다. 클로드 코드는 <b>켜진 폴더 안의 파일만</b> 다루기 때문에 폴더가 곧 작업 범위입니다.
       <ul style="margin:8px 0 0;padding-left:20px">
         <li>창을 닫았다면: PowerShell에서 <code>cd "키트 폴더 경로"</code> → <code>claude -c</code></li>
-        <li>노션에서 <b>ZIP으로 받은 경우만</b>: 압축을 풀고 폴더 이름을 <code>가상실습키트</code>로 바꿔 <code>문서</code>에 둔 뒤 그 폴더에서 <code>claude</code> (오르카 전에 Git 첫 커밋 필요 — ①-6 「막히면」 참고)</li>
+        <li>①-6에서 <b>ZIP·USB로 받은 경우</b>: 같은 키트 폴더에서 그대로 합니다. 첫 커밋을 아직 안 남겼다면 ①-6 「git clone이 안 될 때」의 문장을 먼저 시킵니다</li>
         <li>데스크톱 앱 Code 탭으로 하고 싶다면: 입력 칸 아래 폴더 버튼 → <b>Open folder…</b> → 키트 폴더 선택</li>
       </ul></div>
   <div class="why"><h3 class="why-h">채팅보다 나은 이유</h3><ul>
@@ -721,10 +726,10 @@ GitHub Pages를 켜서 index.html 이 보이게 해 줘. 주소가 열리는지 
       <div class="step-top"><h3>오르카에 키트 추가</h3><span class="win orca">오르카</span></div>
       <ol>
         <li>오르카 왼쪽 <b>Projects</b> 옆 폴더(+) 아이콘 → <b>Browse folder</b></li>
-        <li><b>①-6에서 확인한 키트 폴더</b> 선택 (git clone으로 받았거나 USB 안내대로 첫 커밋을 남겼다면 이미 Git 저장소입니다)</li>
+        <li><b>①-6에서 확인한 키트 폴더</b> 선택 (git clone으로 받았거나 ZIP·USB 안내대로 첫 커밋을 남겼다면 이미 Git 저장소입니다)</li>
       </ol>
       <label class="check"><input type="checkbox"><span>왼쪽 목록에 가상실습키트가 보여요</span></label>
-      <details class="trouble"><summary>USB로 복사해서 「Git 저장소가 아니다」라고 나오면</summary><div class="in">
+      <details class="trouble"><summary>ZIP·USB로 받아서 「Git 저장소가 아니다」라고 나오면</summary><div class="in">
         <p>PowerShell에서 <code>cd "①-6에서 확인한 키트 폴더 경로"</code>로 이동해 <code>claude</code>를 켜고 입력합니다. 끝나면 다시 오르카에서 추가합니다.</p>
         <div class="code"><div class="bar"><span>claude 입력 칸</span><button class="copy" type="button">복사</button></div><pre>이 폴더를 Git 저장소로 만들고, 지금 있는 파일로 첫 커밋을 남겨 줘.</pre></div>
       </div></details>
